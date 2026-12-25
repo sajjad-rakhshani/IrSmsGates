@@ -21,7 +21,8 @@ class Log implements GateWayInterface
 
     public function logToFile(string $text) : void
     {
-        $file = fopen($this->log_to, 'a');
+        $file = @fopen($this->log_to, 'a');
+        if ($file === false) return;
         fwrite($file, "$text \n");
         fclose($file);
     }

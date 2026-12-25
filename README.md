@@ -34,20 +34,25 @@ $melipayamak
     ->pattern($pattern) //your pattern code in melipayamak
     ->send(); //bool
 ```
-### Ippanel
+### Faraz SMS
+Official docs: [https://docs.farazsms.com](https://docs.farazsms.com)  
+Website: [https://farazsms.com](https://farazsms.com)
 ```php
-$ipPanel = new \IrSmsGates\Gateways\IpPanel($api_key);
+$farazsms = new IrSmsGates\Gateways\FarazSms($api_key);
+
 //simple send
-$ipPanel
-    ->from($from) //send from
+$farazsms
+    ->from($from) // line number
     ->to($to) // a number or array of numbers
     ->text($text)
     ->send(); //bool
-//send with pattern
-$ipPanel
-    ->from($from) //send from
-    ->to($to) //only on number
-    ->pattern($pattern) //pattern code
-    ->text($pattern_vars) //an array of your pattern variables. ['var1' => 'value1', 'var2' => 'value2', ...]
+
+//send with pattern / OTP
+$farazsms
+    ->from($from) // line number
+    ->to($to) // only one number
+    ->pattern($pattern) // pattern code
+    ->text($pattern_vars) // an array of your pattern variables. ['var1' => 'value1', 'var2' => 'value2', ...]
+    ->send(); //bool
 ```
 all error log to IrSms.log in your document root
